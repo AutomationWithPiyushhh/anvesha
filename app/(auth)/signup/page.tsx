@@ -57,11 +57,8 @@ export default function SignupPage() {
             A
           </div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Create Student Account
+            Create Account
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Join ANVESHA to start your software engineering video curriculum
-          </p>
         </div>
 
         {error && (
@@ -78,8 +75,8 @@ export default function SignupPage() {
           <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3 text-xs font-medium">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold">Account Initialized</p>
-              <p className="mt-0.5 opacity-90">Redirecting to your student dashboard...</p>
+              <p className="font-semibold">Account created</p>
+              <p className="mt-0.5 opacity-90">Redirecting to dashboard...</p>
             </div>
           </div>
         )}

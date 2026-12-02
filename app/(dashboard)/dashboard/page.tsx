@@ -5,7 +5,7 @@ import { getCurrentProfile } from '@/lib/auth/session'
 import { getCatalogCourses } from '@/lib/courses/queries'
 import { CourseCard } from '@/components/course/CourseCard'
 import { EnrollButton } from '@/components/course/EnrollButton'
-import { BookOpen, Flame, ArrowRight, Sparkles, Play, ShieldCheck } from 'lucide-react'
+import { BookOpen, Play } from 'lucide-react'
 
 export default async function DashboardPage() {
   const profile = await getCurrentProfile()
@@ -31,16 +31,9 @@ export default async function DashboardPage() {
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="badge-accent mb-3">
-              <Flame className="w-3.5 h-3.5 text-[#d97706]" />
-              <span>Student Workspace</span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Welcome back, {profile.name}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
-              Track your software engineering lessons, resume where you left off, and explore new curriculum tracks.
-            </p>
           </div>
 
           {/* Quick Metrics */}
@@ -48,7 +41,7 @@ export default async function DashboardPage() {
             <div className="text-center px-3 border-r border-slate-200">
               <span className="block text-xl font-extrabold text-slate-900">{totalEnrolled}</span>
               <span className="text-[10px] uppercase font-semibold text-slate-500">
-                {totalEnrolled === 1 ? 'Track' : 'Tracks'}
+                {totalEnrolled === 1 ? 'Course' : 'Courses'}
               </span>
             </div>
 
@@ -73,12 +66,7 @@ export default async function DashboardPage() {
       {enrolledCourses.length > 0 && (
         <div className="mb-14">
           <div className="mb-6 flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-bold text-slate-900">My Enrolled Tracks</h2>
-              <p className="text-xs text-slate-500">
-                Active modules with recorded video progress and personal study notes
-              </p>
-            </div>
+            <h2 className="text-xl font-bold text-slate-900">My Courses</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -92,34 +80,24 @@ export default async function DashboardPage() {
       {/* ================= 2. EXPLORE AVAILABLE CATALOG ================= */}
       <div>
         <div className="mb-6 flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900">
-                {enrolledCourses.length === 0
-                  ? 'Engineering Curriculum Tracks'
-                  : 'Explore More Available Tracks'}
-              </h2>
-              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                {availableCourses.length} Available
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Unlock instant lifetime access via online payment or submit an enrollment request to your instructor.
-            </p>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-bold text-slate-900">
+              {enrolledCourses.length === 0 ? 'Courses' : 'More Courses'}
+            </h2>
+            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+              {availableCourses.length} Available
+            </span>
           </div>
         </div>
 
         {availableCourses.length === 0 && enrolledCourses.length === 0 ? (
           <div className="glass-card p-12 rounded-3xl text-center max-w-xl mx-auto">
             <BookOpen className="w-10 h-10 text-amber-600 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-slate-900">No Courses Published Yet</h3>
-            <p className="text-xs text-slate-500 mt-1">
-              Your instructor is preparing new curriculum modules. Check back soon!
-            </p>
+            <h3 className="text-lg font-bold text-slate-900">No Courses Yet</h3>
           </div>
         ) : availableCourses.length === 0 ? (
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">
-            You are enrolled in all currently published curriculum tracks! 🎉
+            You are enrolled in all published courses.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">

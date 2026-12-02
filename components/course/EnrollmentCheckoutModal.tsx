@@ -15,7 +15,6 @@ import {
   Loader2,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
   Gift,
 } from 'lucide-react'
 
@@ -287,34 +286,24 @@ export function EnrollmentCheckoutModal({
               <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2 animate-in fade-in">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h4 className="text-base font-bold text-emerald-900">
-                  You are Enrolled! 🎉
+                  Enrolled
                 </h4>
                 <p className="text-xs text-emerald-700 max-w-sm mx-auto">
-                  Access granted! Redirecting you to your lessons now...
+                  Redirecting to your lessons...
                 </p>
               </div>
             ) : (
               <>
                 <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600">Course Tuition:</span>
-                    <span className="font-bold text-emerald-700 font-mono">100% Free</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600">Access Mode:</span>
-                    <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5" /> Instant Lifetime Access
-                    </span>
+                    <span className="text-slate-600">Price:</span>
+                    <span className="font-bold text-emerald-700 font-mono">Free</span>
                   </div>
                   <div className="flex items-center justify-between text-xs pt-2 border-t border-amber-200/70">
-                    <span className="font-bold text-slate-900">Total Payable:</span>
-                    <span className="font-bold text-emerald-700 text-base font-mono">₹0 (Free)</span>
+                    <span className="font-bold text-slate-900">Total:</span>
+                    <span className="font-bold text-emerald-700 text-base font-mono">₹0</span>
                   </div>
                 </div>
-
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  This curriculum track is completely free for all registered students. Click below to instantly unlock all lessons and begin streaming.
-                </p>
 
                 {freeError && (
                   <div className="p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs flex items-center gap-2">
@@ -387,20 +376,17 @@ export function EnrollmentCheckoutModal({
                   <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2 animate-in fade-in">
                     <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
                     <h4 className="text-sm font-bold text-emerald-900">
-                      Enrollment Request Submitted!
+                      Request Submitted
                     </h4>
                     <p className="text-xs text-emerald-700 max-w-sm mx-auto">
-                      Your request has been delivered to your instructor. Once verified, access will be granted to your dashboard immediately.
+                      Access will be granted once verified.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleManualRequest} className="space-y-4">
-                    <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 space-y-1">
+                    <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
                       <p className="font-bold flex items-center gap-1.5">
-                        <QrCode className="w-4 h-4 text-amber-700" /> Direct UPI Transfer / Request Access
-                      </p>
-                      <p className="text-[11px] text-slate-700 leading-relaxed">
-                        Transfer the tuition ({formattedPrice}) to your instructor&apos;s UPI ID, then paste your 12-digit UPI Reference Number / UTR below for 1-click approval.
+                        <QrCode className="w-4 h-4 text-amber-700" /> Direct UPI Transfer ({formattedPrice})
                       </p>
                     </div>
 
@@ -456,14 +442,8 @@ export function EnrollmentCheckoutModal({
               <div className="space-y-4">
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Course Tuition:</span>
+                    <span className="text-slate-500">Course Price:</span>
                     <span className="font-bold text-slate-900 font-mono">{formattedPrice}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Access Mode:</span>
-                    <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5" /> Instant Lifetime Access
-                    </span>
                   </div>
                   <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-200">
                     <span className="font-bold text-slate-900">Total Payable:</span>
@@ -472,10 +452,6 @@ export function EnrollmentCheckoutModal({
                     </span>
                   </div>
                 </div>
-
-                <p className="text-[11px] text-slate-500 leading-relaxed">
-                  Supports Indian UPI (Google Pay, PhonePe, Paytm), Netbanking, and Credit/Debit Cards via Razorpay. Your course access unlocks automatically upon payment.
-                </p>
 
                 <button
                   onClick={handleRazorpayPayment}
@@ -490,7 +466,7 @@ export function EnrollmentCheckoutModal({
                   ) : (
                     <>
                       <CreditCard className="w-4 h-4" />
-                      <span>Pay {formattedPrice} &amp; Unlock Instantly</span>
+                      <span>Pay {formattedPrice}</span>
                     </>
                   )}
                 </button>

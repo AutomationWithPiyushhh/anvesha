@@ -35,12 +35,8 @@ export async function Navbar() {
             A
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg tracking-tight text-slate-900 flex items-center gap-1.5">
+            <span className="font-bold text-lg tracking-tight text-slate-900">
               ANVESHA
-              <span className="w-2 h-2 rounded-full bg-[#ffc107] animate-pulse" />
-            </span>
-            <span className="text-[10px] tracking-wider text-slate-500 uppercase font-medium">
-              Software Engineering
             </span>
           </div>
         </Link>

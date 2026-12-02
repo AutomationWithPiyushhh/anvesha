@@ -58,11 +58,8 @@ function LoginForm() {
           A
         </div>
         <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-          Student Sign In
+          Sign In
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Access your private software engineering video modules
-        </p>
       </div>
 
       {error && (

@@ -18,10 +18,8 @@ const cinzel = Cinzel({
 })
 
 export const metadata: Metadata = {
-  title: 'ANVESHA | Private Software Engineering Video Platform',
-  description:
-    'Dedicated private video-course portal for software engineering students. High-security HLS video streaming, progress tracking, and structured engineering curriculum.',
-  keywords: ['software engineering', 'private video course', 'anvesha', 'learning platform'],
+  title: 'ANVESHA',
+  description: 'Software engineering courses.',
 }
 
 export default function RootLayout({

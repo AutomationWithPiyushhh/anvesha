@@ -60,14 +60,13 @@ export default async function CourseDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           {/* Info */}
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="badge-accent">Software Engineering Track</span>
-              {!isEnrolled && (
+            {!isEnrolled && (
+              <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="text-xs font-mono font-bold text-slate-800 bg-amber-100 px-2.5 py-0.5 rounded-md border border-amber-300">
                   {priceTag}
                 </span>
-              )}
-            </div>
+              </div>
+            )}
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
               {course.title}
@@ -100,11 +99,8 @@ export default async function CourseDetailPage({
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                     <Award className="w-4 h-4 text-amber-600" />
-                    Verified Completion Certificate Unlocked!
+                    Course Completed
                   </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    You have mastered all curriculum lessons. View or export your accredited certificate.
-                  </p>
                 </div>
                 <ClaimCertificateButton
                   courseId={course.id}
@@ -139,9 +135,6 @@ export default async function CourseDetailPage({
                   priceInr={course.price_inr}
                   hasPendingRequest={Boolean(pendingRequest)}
                 />
-                <span className="text-xs text-slate-500">
-                  Instant unlock via UPI / Razorpay, or submit an enrollment request for manual instructor approval.
-                </span>
               </div>
             )}
           </div>
@@ -172,7 +165,7 @@ export default async function CourseDetailPage({
                 />
               ) : (
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-                  <span>Track Tuition</span>
+                  <span>Price</span>
                   <span className="font-mono text-amber-700 font-bold text-sm">{priceTag}</span>
                 </div>
               )}
@@ -184,14 +177,7 @@ export default async function CourseDetailPage({
       {/* Ordered Lesson List */}
       <div className="max-w-4xl">
         <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Curriculum Lessons</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              {isEnrolled
-                ? 'Follow lessons sequentially to master the core concepts'
-                : 'Preview course syllabus and technical topics before enrolling'}
-            </p>
-          </div>
+          <h2 className="text-xl font-bold text-slate-900">Lessons</h2>
         </div>
 
         <LessonList lessons={lessons} courseId={course.id} isEnrolled={isEnrolled} />
