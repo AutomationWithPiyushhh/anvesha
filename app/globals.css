@@ -1,18 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #f8fafc;
+  --bg-primary: #faf7f0;
   --bg-gradient-start: #fffcf5;
   --bg-gradient-end: #f3ede0;
   --text-primary: #0f172a;
   --text-muted: #64748b;
-  --accent-yellow: #ffc107;
+  --brand-amber: #f7b93e;
+  --brand-navy: #0f172a;
+  --brand-offwhite: #faf7f0;
+  --accent-yellow: #f7b93e;
   --accent-yellow-hover: #ffca2c;
   --accent-amber: #f59e0b;
   --accent-amber-deep: #d97706;
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-border: rgba(255, 255, 255, 0.85);
   --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.blueprint-grid {
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+}
+
+.outline-numeral {
+  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.14);
+  color: transparent;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 body {
